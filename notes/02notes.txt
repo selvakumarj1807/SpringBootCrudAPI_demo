@@ -4,7 +4,7 @@ Step 01
 Creating Controller 
 -------------------
 
-controllers(package) in to com.example.demo --> UserController(Class File) --> write below program & Run Java Application
+controllers(package) in to com.example.demo - (com.example.demo.controllers) --> UserController(Class File) --> write below program & Run Java Application
 
 UserController.java
 -------------------
@@ -33,7 +33,7 @@ Step 02
 Working with Data
 -----------------
 
-models(package) in to com.example.demo --> User(Class File) --> write below program -- Run
+models(package) in to com.example.demo - (com.example.demo.models) --> User(Class File) --> write below program -- Run
 
 write private variables --> right click --> Source --> Generate select Getters and Setters Methods, select Generate Constracter using Fields - For User.java file
 User.java
@@ -108,4 +108,18 @@ public class UserController {
 Run Project without refresh or Terminate
 ----------------------------------------
 
-stop(Terminate) --> select pom.xml (select & right click --> select mavaen --> Add dependancy)
+stop(Terminate) --> select pom.xml (select & right click --> select mavaen --> Add dependancy) for Automatic Restart & Live Reload
+
+Group ID - org.springframework.boot
+
+Artifact ID - spring-boot-devtools
+
+Version - 
+
+Scope - runtime
+
+ReRun The Project:
+------------------
+
+Run Java Application & Check --> http://localhost:8080/api/users
+
