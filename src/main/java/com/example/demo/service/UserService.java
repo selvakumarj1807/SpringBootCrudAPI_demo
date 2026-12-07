@@ -24,4 +24,9 @@ public class UserService {
 	public List<UserEntity> getAllUsers() {
 		return repository.findAll();
 	}
+	
+	// GET BY ID
+	public UserEntity getUserById(Long id) {
+		return repository.findById(id).orElse(null);
+	}
 }
