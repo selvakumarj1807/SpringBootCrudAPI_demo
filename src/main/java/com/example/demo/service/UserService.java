@@ -29,4 +29,22 @@ public class UserService {
 	public UserEntity getUserById(Long id) {
 		return repository.findById(id).orElse(null);
 	}
+	
+	// UPDATE
+	public UserEntity updateUser(Long id, UserEntity user) {
+
+	    UserEntity existingUser = repository.findById(id).orElse(null);
+
+	    if(existingUser != null) {
+
+	        existingUser.setName(user.getName());
+	        existingUser.setEmail(user.getEmail());
+
+	        return repository.save(existingUser);
+
+	    }
+
+	    return null;
+
+	}
 }
