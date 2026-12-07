@@ -1,0 +1,429 @@
+====================================================
+SPRING BOOT CRUD API TESTING USING POSTMAN
+====================================================
+
+Project:
+--------
+Spring Boot CRUD API
+
+Base URL:
+---------
+http://localhost:8080
+
+API Base Endpoint:
+------------------
+http://localhost:8080/api/users
+
+
+====================================================
+STEP 01
+Start Required Services
+====================================================
+
+1. Start XAMPP.
+2. Start Apache.
+3. Start MySQL.
+4. Open Eclipse.
+5. Run Spring Boot Application.
+6. Wait until the console displays:
+
+Started DemoApplication
+
+7. Open Postman.
+
+
+====================================================
+STEP 02
+Create User (POST API)
+====================================================
+
+Method:
+-------
+POST
+
+URL:
+----
+http://localhost:8080/api/users
+
+Body:
+-----
+Select
+Body
+    ↓
+raw
+    ↓
+JSON
+
+Enter
+
+{
+    "name":"John",
+    "email":"john@gmail.com"
+}
+
+Click
+
+Send
+
+Expected Response
+
+{
+    "id":1,
+    "name":"John",
+    "email":"john@gmail.com"
+}
+
+Expected Status
+
+200 OK
+
+Verify in Database
+
+SELECT * FROM users;
+
+
+====================================================
+STEP 03
+Create Another User
+====================================================
+
+Method
+
+POST
+
+URL
+
+http://localhost:8080/api/users
+
+Body
+
+{
+    "name":"David",
+    "email":"david@gmail.com"
+}
+
+Click Send
+
+Expected Response
+
+{
+    "id":2,
+    "name":"David",
+    "email":"david@gmail.com"
+}
+
+
+====================================================
+STEP 04
+Retrieve All Users (GET API)
+====================================================
+
+Method
+
+GET
+
+URL
+
+http://localhost:8080/api/users
+
+Click Send
+
+Expected Response
+
+[
+    {
+        "id":1,
+        "name":"John",
+        "email":"john@gmail.com"
+    },
+    {
+        "id":2,
+        "name":"David",
+        "email":"david@gmail.com"
+    }
+]
+
+
+====================================================
+STEP 05
+Retrieve User By ID
+====================================================
+
+Method
+
+GET
+
+URL
+
+http://localhost:8080/api/users/1
+
+Click Send
+
+Expected Response
+
+{
+    "id":1,
+    "name":"John",
+    "email":"john@gmail.com"
+}
+
+
+====================================================
+STEP 06
+Retrieve Another User By ID
+====================================================
+
+Method
+
+GET
+
+URL
+
+http://localhost:8080/api/users/2
+
+Expected Response
+
+{
+    "id":2,
+    "name":"David",
+    "email":"david@gmail.com"
+}
+
+
+====================================================
+STEP 07
+Update Existing User (PUT API)
+====================================================
+
+Method
+
+PUT
+
+URL
+
+http://localhost:8080/api/users/1
+
+Body
+
+{
+    "name":"John Smith",
+    "email":"johnsmith@gmail.com"
+}
+
+Click Send
+
+Expected Response
+
+{
+    "id":1,
+    "name":"John Smith",
+    "email":"johnsmith@gmail.com"
+}
+
+
+====================================================
+STEP 08
+Verify Updated User
+====================================================
+
+Method
+
+GET
+
+URL
+
+http://localhost:8080/api/users/1
+
+Expected Response
+
+{
+    "id":1,
+    "name":"John Smith",
+    "email":"johnsmith@gmail.com"
+}
+
+
+====================================================
+STEP 09
+Delete User
+====================================================
+
+Method
+
+DELETE
+
+URL
+
+http://localhost:8080/api/users/1
+
+Click Send
+
+Expected Response
+
+User Deleted Successfully
+
+
+====================================================
+STEP 10
+Verify Delete Operation
+====================================================
+
+Method
+
+GET
+
+URL
+
+http://localhost:8080/api/users
+
+Expected Response
+
+[
+    {
+        "id":2,
+        "name":"David",
+        "email":"david@gmail.com"
+    }
+]
+
+
+====================================================
+STEP 11
+Verify Database
+====================================================
+
+Open phpMyAdmin
+
+Execute
+
+USE springboot_db;
+
+SELECT * FROM users;
+
+
+====================================================
+COMMON ERRORS
+====================================================
+
+Error:
+------
+404 Not Found
+
+Reason:
+-------
+Incorrect URL
+
+Solution:
+---------
+Verify endpoint URL.
+
+----------------------------------------
+
+Error:
+------
+405 Method Not Allowed
+
+Reason:
+-------
+Incorrect HTTP Method
+
+Solution:
+---------
+Use the correct HTTP method (GET, POST, PUT, DELETE).
+
+----------------------------------------
+
+Error:
+------
+400 Bad Request
+
+Reason:
+-------
+Invalid JSON format
+
+Solution:
+---------
+Verify JSON syntax.
+
+----------------------------------------
+
+Error:
+------
+500 Internal Server Error
+
+Reason:
+-------
+Application or Database error
+
+Solution:
+---------
+Check Eclipse Console for detailed error messages.
+
+----------------------------------------
+
+Error:
+------
+Empty JSON {}
+
+Reason:
+-------
+Missing Getter Methods
+
+Solution:
+---------
+Add Getter and Setter methods in the Entity class.
+
+----------------------------------------
+
+Error:
+------
+Cannot connect to Database
+
+Reason:
+-------
+MySQL service is not running
+
+Solution:
+---------
+Start MySQL in XAMPP.
+
+====================================================
+CRUD API SUMMARY
+====================================================
+
+POST
+http://localhost:8080/api/users
+
+Create a new user.
+
+----------------------------------------------------
+
+GET
+http://localhost:8080/api/users
+
+Retrieve all users.
+
+----------------------------------------------------
+
+GET
+http://localhost:8080/api/users/{id}
+
+Retrieve a user by ID.
+
+----------------------------------------------------
+
+PUT
+http://localhost:8080/api/users/{id}
+
+Update an existing user.
+
+----------------------------------------------------
+
+DELETE
+http://localhost:8080/api/users/{id}
+
+Delete a user by ID.
+
+====================================================
+END OF API TESTING GUIDE
+====================================================
