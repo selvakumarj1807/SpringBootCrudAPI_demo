@@ -47,4 +47,14 @@ public class UserService {
 	    return null;
 
 	}
+	
+	// DELETE
+	public String deleteUser(Long id) {
+
+	    repository.deleteById(id);
+
+	    return "User Deleted Successfully";
+
+	}
+
 }
